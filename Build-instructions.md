@@ -127,13 +127,13 @@ Finally, validate all project settings in the *Issues Navigator* (default left p
 
 #### Libyuv
 
-Since I ran out of storage on my Mac, the *libyuv* source code was downloaded and built on an external hard drive. The following commands were executed within the base directory /Volumes/Expansion/ThomasMac/Documents:
+An arm64 build of libyuv is provided with MARIN in the *lib* folder. If a custom build is required, here is a typical build procedure:
 
 ```bash
 # uncomment if depot tools is not installed on your system
 #git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 ##replace path below to the location where depot tools is installed on your system
-#export PATH=/Volumes/Expansion/ThomasMac/Documents/depot_tools:$PATH
+#export PATH=<PATH_TO_DEPOT_TOOLS>:$PATH
 
 gclient config --name src https://chromium.googlesource.com/libyuv/libyuv
 gclient sync
@@ -155,8 +155,8 @@ ninja -C out/Debug libyuv
 
 This will create the following libraries:
 
-- *../Volumes/Expansion/ThomasMac/Documents/src/out/Debug/obj/**libyuv_internal.a***
-- *../Volumes/Expansion/ThomasMac/Documents/src/out/Debug/obj/**libyuv_neon.a***
+- *<PATH_TO_LIBYUV_SRC>/out/Debug/obj/**libyuv_internal.a***
+- *<PATH_TO_LIBYUV_SRC>/out/Debug/obj/**libyuv_neon.a***
 
 
 ##### Building MARIN
@@ -170,20 +170,6 @@ mkdir lib
 cd ..
 ```
 
-<aside>
-💡 At the time of writing, the latest version of MARIN is:
-
-- commit 79ddde6ab861e0dce7ff2e6b275c341371135754 (**HEAD -> master**, **origin/master**, **origin/HEAD**)
-- Author: Étienne Léger [17100565+errollgarner@users.noreply.github.com](mailto:17100565+errollgarner@users.noreply.github.com)
-- Date: Thu Apr 23 15:26:49 2020 -0400
-    
-    Updated readme.
-    
-
-**This version compiles but fails to display the iPad camera. A fork has been created and will be pushed to the master branch soon.**
-
-</aside>
-
 Then, copy the libraries created in previous sections to *MARIN/lib* folder using the following commands:
 
 ```bash
@@ -195,12 +181,7 @@ mkdir *MARIN/lib/welsdec* && cp *OpenIGTLink-build/Deps/openh264/libdecoder.a **
 mkdir *MARIN/lib/welsenc* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/enc/welsenc/build/Debug-iphoneos/libwelsenc.a ****MARIN/lib/welsenc*
 mkdir *MARIN/lib/processing* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/processing/build/Debug-iphoneos/libprocessing.a ****MARIN/lib/processing*
 
-#replace the appropriate paths below to locations where the libyuv libraries are located on your system 
-**mkdir *MARIN/lib/libyuv_internal* && cp */Volumes/Expansion/ThomasMac/Documents/src/out/Debug/obj/libyuv_internal.a MARIN/lib/libyuv_internal*
-mkdir *MARIN/lib/libyuv_neon* && cp */Volumes/Expansion/ThomasMac/Documents/src/out/Debug/obj/libyuv_neon.a MARIN/lib/libyuv_neon*
-```
-
-Then, in .*./nist/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink*, *OpenIGTLink-build* and *libyuv:*
+Then, in .*./nist/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink* and *OpenIGTLink-build*:*
 
 ```
 INCLUDEPATH += \
@@ -212,39 +193,10 @@ INCLUDEPATH += \
     ../OpenIGTLink-build/Deps/openh264 \
     ../OpenIGTLink-build/Deps/openh264/codec \
     ../OpenIGTLink-build/Deps/openh264/codec/api/wels \
-    /Volumes/Expansion/ThomasMac/Documents/src/include \
-    /Volumes/Expansion/ThomasMac/Documents/src/include/libyuv
 ```
 
-Make sure to replace ../OpenIGTLink-build/Deps/openh264/codec/api/**svc** → **wels**. Also in .*./nist/MARIN/**MARIN.pro***, change the way MARIN looks for the *libyuv* dependencies by modifying the code on lines 58-69 as follows:
+Make sure to replace ../OpenIGTLink-build/Deps/openh264/codec/api/**svc** → **wels**.
 
-```
-win32:CONFIG(release, debug|release): LIBS += -L$$PWD/lib/libyuv_internal/release/ -lyuv_internal
-else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/lib/libyuv_internal/debug/ -lyuv_internal
-else:unix: LIBS += -L$$PWD/lib/libyuv_internal/ -lyuv_internal
-
-INCLUDEPATH += $$PWD/lib/libyuv_internal
-DEPENDPATH += $$PWD/lib/libyuv_internal
-
-win32-g++:CONFIG(release, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_internal/release/libyuv_internal.a
-else:win32-g++:CONFIG(debug, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_internal/debug/libyuv_internal.a
-else:win32:!win32-g++:CONFIG(release, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_internal/release/yuv_internal.lib
-else:win32:!win32-g++:CONFIG(debug, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_internal/debug/yuv_internal.lib
-else:unix: PRE_TARGETDEPS += $$PWD/lib/libyuv_internal/libyuv_internal.a
-
-win32:CONFIG(release, debug|release): LIBS += -L$$PWD/lib/libyuv_neon/release/ -lyuv_neon
-else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/lib/libyuv_neon/debug/ -lyuv_neon
-else:unix: LIBS += -L$$PWD/lib/libyuv_neon/ -lyuv_neon
-
-INCLUDEPATH += $$PWD/lib/libyuv_neon
-DEPENDPATH += $$PWD/lib/libyuv_neon
-
-win32-g++:CONFIG(release, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_neon/release/libyuv_neon.a
-else:win32-g++:CONFIG(debug, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_neon/debug/libyuv_neon.a
-else:win32:!win32-g++:CONFIG(release, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_neon/release/yuv_neon.lib
-else:win32:!win32-g++:CONFIG(debug, debug|release): PRE_TARGETDEPS += $$PWD/lib/libyuv_neon/debug/yuv_neon.lib
-else:unix: PRE_TARGETDEPS += $$PWD/lib/libyuv_neon/libyuv_neon.a
-```
 
 Next, convert the .*./nist/MARIN/**MARIN.pro*** file to an Xcode project file using the following command:
 
@@ -253,7 +205,7 @@ cd MARIN
 
 #replace path below to the location where Qt is installed on your system
 #Note: the command below is specific to the iOS operating system
-/Volumes/Expansion/ThomasMac/Qt/5.15.2/ios/bin/qmake -spec macx-ios-clang MARIN.pro
+<PATH_TO_QT_INSTALL>/5.15.2/ios/bin/qmake -spec macx-ios-clang MARIN.pro
 ```
 
 Open the *../nist/MARIN/MARIN.xcodeproj* Xcode project file and select the *MARIN* project in the project navigator (left pane). To the ***MARIN* project**, under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange all *Architectures* to *Standard Architectures*. Make sure that the same parameters are set for the ***MARIN* target**. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read *MARIN* > Your iPad). 
