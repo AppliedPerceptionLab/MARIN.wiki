@@ -1,8 +1,8 @@
 ### Dependencies  
-* [Qt](https://www.qt.io/) need at least 5.14.2 and is currently tested with 5.15.2  
+* [Qt](https://www.qt.io/) (need at least 5.14.2 and is currently tested with 5.15.2)
     [Download Qt: Get Qt Online Installer](https://www.qt.io/download-qt-installer)
-* [libyuv](https://chromium.googlesource.com/libyuv/libyuv/) (bundled with MARIN, in /lib)  
-* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink)  
+* [libyuv](https://chromium.googlesource.com/libyuv/libyuv/) (bundled with MARIN, in /lib)
+* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink)
 * [OpenH264](https://github.com/cisco/openh264)  (Can be built through the SuperBuild of OpenIGTLink.)
 
 It is up to the user to build these libraries and place them in the lib directories, where MARIN can find them. The expected structure is:  
@@ -13,7 +13,7 @@ It is up to the user to build these libraries and place them in the lib director
 ./lib/welsenc/libwelsenc.a  
 
 ### Configuration
-Configuration files are placed in the configs folder. It is up to the user to set the desired parameters in those files to fit their specific network and mobile device. 
+Configuration files are placed in the configs folder. It is up to the user to set the desired parameters in those files to fit their specific network and mobile device.
 
 ### iOS-specific build instructions:  
 
@@ -27,20 +27,6 @@ On a Mac with Xcode installed, clone the *OpenIGTLink* project by executing the 
 git clone https://github.com/openigtlink/OpenIGTLink.git
 mkdir OpenIGTLink-build
 ```
-
-<aside>
-💡 At the time of writing, the latest version of *OpenIGTLink* is:
-
-- commit 523957b9647059f1a3253da59397cad6046bfe29 (**HEAD -> master**, **origin/master**, **origin/HEAD**)
-- Merge: a9e5c6c 87ed15d
-- Author: leochan2009 [leochan2009@hotmail.com](mailto:leochan2009@hotmail.com)
-- Date: Tue Jul 5 09:24:58 2022 -0400
-    
-    Merge pull request #253 from Sunderlandkyl/v1_unpack_error
-    
-    BUG: Fix error when unpacking messages with v1 header
-    
-</aside>
 
 Then, in the the folder *../nist/OpenIGTLink/SuperBuild,* to the file *External_openh264.cmake*, change line 12 to:
 
@@ -64,17 +50,6 @@ Be sure that the *OpenH264_INCLUDE_DIR* is pointing to the *wels* folder rather 
 cd OpenIGTLink-build/Deps
 git clone https://github.com/cisco/openh264.git
 ```
-
-<aside>
-💡 At the time of writing, the latest version of openh264 is:
-
-- commit 2e637867315ffeda3cd8970825ec86acc3fc4a30 (**HEAD -> master**, **origin/openh264v2.3.0**, **origin/master**, **origin/HEAD**)
-- Author: guangwei [GuangweiWang@users.noreply.github.com](mailto:GuangweiWang@users.noreply.github.com)
-- Date: Fri Jun 10 09:51:46 2022 +0800
-    
-    update release note (#3539)
-    
-</aside>
 
 Then, build the openh264 project for the OS and architecture of your target device (which in this case is an iPad Pro (12.9-inch) (5th generation)) as follows:
 
