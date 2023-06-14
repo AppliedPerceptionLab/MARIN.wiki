@@ -195,29 +195,6 @@ Then, to the *MARIN* project, change *Targeted Device Families* to iPad (with co
 
 Also to the *MARIN* project, change Build Settings → Build Options → Enable Bitcode to *No*. Make sure that these changes also take effect on the *MARIN* target. 
 
-Next,
-
-1. In .*./nist/MARIN/src/**glwidget.h***: on line 10, change <receiver.h> → “receiver.h” and on line 12, change <constants.h> → “constants.h”
-2. In *../nist/MARIN/src/**glwidget.cpp***: on line 2, change <qmlmainwindow.h> → “qmlmainwindow.h”
-
-Then, to .*./nist/MARIN/src/**receiver.cpp***, modify lines 90 and 106 such that the *Receive* class accepts a third argument *timeout* as follows:
-
-```cpp
-//line 90 (on original file)
-bool timeout(false);
-int r = commandsSocket->Receive( headerMsg->GetPackPointer(), headerMsg->GetPackSize(), timeout);
-
-//...
-
-//line 106 (on original file)
-bool timeout(false);
-int sizei = commandsSocket->Receive(statusMsg->GetPackBodyPointer(), statusMsg->GetPackBodySize(), timeout);
-
-//note warning of implicit conversion loses integer precision
-//function returns 'int' but should return 'igtlUint64' 
-//(aka 'unsigned long long') 
-```
-
 Next, set the desired network and mobile device parameters in the *configs* folder of *MARIN*. 
 
 In the Xcode interface, click on the hammer icon in the center pane (c.f. figure below) and change *Legacy Build System (Deprecated)* to *New Build System (Default).* 
