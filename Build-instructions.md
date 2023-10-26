@@ -32,7 +32,7 @@ Next, using CMake (3.23.1), configure the *OpenIGTLink* project with Xcode as th
 
 ![fig1](https://github.com/Tribs2800/MARIN/assets/58409651/97f462da-6d24-46b3-a0ce-902db49fbe5b)
 
-Be sure that the *OpenH264_INCLUDE_DIR* is pointing to the *wels* folder rather than the outdated *svc* folder. Then, within the *../nist/OpenIGTLink-build* directory, clone the openh264 repository and build it by executing the following commands:   
+Be sure that the *OpenH264_INCLUDE_DIR* is pointing to the *wels* folder rather than the outdated *svc* folder. Then, within the *./OpenIGTLink-build* directory, clone the openh264 repository and build it by executing the following commands:   
 
 ```bash
 cd OpenIGTLink-build/Deps
@@ -48,19 +48,19 @@ make OS=ios ARCH=arm64
 
 At this points, the following libraries should have been created:
 
-- *../nist/OpenIGTLink-build/Deps/openh264/**libcommon.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/**libdecoder.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/**libencoder.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/**libopenh264.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/**libprocessing.a***
+- *./OpenIGTLink-build/Deps/openh264/**libcommon.a***
+- *./OpenIGTLink-build/Deps/openh264/**libdecoder.a***
+- *./OpenIGTLink-build/Deps/openh264/**libencoder.a***
+- *./OpenIGTLink-build/Deps/openh264/**libopenh264.a***
+- *./OpenIGTLink-build/Deps/openh264/**libprocessing.a***
 
-Now, back in CMake, configure once again and generate the *OpenIGTLink* project. Verify that the Xcode project file *../nist/OpenIGTLink-build/OpenIGTLink.xcodeproj* was created and open it in Xcode. Select the *OpenIGTLink* project in the project navigator (left pane). From the drop down menu in the main pane, change the default *ALL_BUILD* target to the ***OpenIGTLink* project**. Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange *Architectures* to *Standard Architectures (arm64, armv7)*. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read OpenIGTLink > Your iPad). Then, add the following Xcode projects:
+Now, back in CMake, configure once again and generate the *OpenIGTLink* project. Verify that the Xcode project file *./OpenIGTLink-build/OpenIGTLink.xcodeproj* was created and open it in Xcode. Select the *OpenIGTLink* project in the project navigator (left pane). From the drop down menu in the main pane, change the default *ALL_BUILD* target to the ***OpenIGTLink* project**. Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange *Architectures* to *Standard Architectures (arm64, armv7)*. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read OpenIGTLink > Your iPad). Then, add the following Xcode projects:
 
-- ../nist/OpenIGTLink-build/Deps/openh264/codec/build/iOS/common/common.xcodeproj
-- ../nist/OpenIGTLink-build/Deps/openh264/codec/build/iOS/dec/welsdec/welsdec.xcodeproj
-- ../nist/OpenIGTLink-build/Deps/openh264/codec/build/iOS/enc/welsenc/welsenc.xcodeproj
-- ../nist/OpenIGTLink-build/Deps/openh264/codec/build/iOS/openh264/openh264.xcodeproj
-- ../nist/OpenIGTLink-build/Deps/openh264/codec/build/iOS/processing/processing.xcodeproj
+- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/common/common.xcodeproj
+- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/dec/welsdec/welsdec.xcodeproj
+- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/enc/welsenc/welsenc.xcodeproj
+- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/openh264/openh264.xcodeproj
+- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/processing/processing.xcodeproj
 
 as subprojects by dragging the files in the left pane under the *OpenIGTLink* project. Your Xcode window should look like this:
 
@@ -122,7 +122,7 @@ This will create the following libraries:
 - *<PATH_TO_LIBYUV_SRC>/out/Debug/obj/**libyuv_neon.a***
 
 
-##### Building MARIN
+#### Building MARIN
 
 Within a base directory ., clone the *MARIN* repository by **executing the following commands:
 
@@ -144,7 +144,7 @@ mkdir *MARIN/lib/welsdec* && cp *OpenIGTLink-build/Deps/openh264/libdecoder.a **
 mkdir *MARIN/lib/welsenc* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/enc/welsenc/build/Debug-iphoneos/libwelsenc.a ****MARIN/lib/welsenc*
 mkdir *MARIN/lib/processing* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/processing/build/Debug-iphoneos/libprocessing.a ****MARIN/lib/processing*
 
-Then, in .*./nist/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink* and *OpenIGTLink-build*:*
+Then, in .*/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink* and *OpenIGTLink-build*:*
 
 ```
 INCLUDEPATH += \
