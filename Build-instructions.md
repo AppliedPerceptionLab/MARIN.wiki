@@ -17,27 +17,15 @@ Configuration files are placed in the configs folder. It is up to the user to se
 
 ### iOS-specific build instructions:  
 
-Below is a step-by-step guide for compiling MARIN on an iPad. Is currently tested on the iPad Pro (12.9-inch) (5th generation) using Xcode 13.4 on a MacBook Pro (13-inch, 2017).
+Below is a step-by-step guide for compiling MARIN on an iPad. Is currently tested on the iPad Pro (12.9-inch) (5th generation) running iPadOS 17.1, using Xcode 15 (see notes below about [qmake issue](https://bugreports.qt.io/browse/QTBUG-117225)).
 
 #### OpenIGTLink + OpenH264
 
-On a Mac with Xcode installed, clone the *OpenIGTLink* project by executing the following commands within a base directory *../nist*:
+On a Mac with Xcode installed, clone the *OpenIGTLink* project by executing the following commands within a base directory:
 
 ```bash
 git clone https://github.com/openigtlink/OpenIGTLink.git
 mkdir OpenIGTLink-build
-```
-
-Then, in the the folder *../nist/OpenIGTLink/SuperBuild,* to the file *External_openh264.cmake*, change line 12 to:
-
-```
-SET (OpenH264_INCLUDE_DIR "${CMAKE_BINARY_DIR}/Deps/openh264/codec/api/wels" CACHE PATH "H264 source directory" FORCE)
-```
-
-In the same folder, to the file *FindOpenH264.cmake*, change line 28 to:
-
-```
-PATH_SUFFIXES include/wels codec/api/wels
 ```
 
 Next, using CMake (3.23.1), configure the *OpenIGTLink* project with Xcode as the generator and with video streaming and H264 enabled: ** 
@@ -88,17 +76,17 @@ Then, for the *OpenIGTLink*, *common*, *welsdec*, *welsenc*, *openh264*, **and *
 
 Next,
 
-1. To the *OpenIGTLink* target, add the path ../nist/OpenIGTLink-build/Deps/openh264/codec/api/wels to the *Header Search Paths* under *Build Settings→Search Paths* (if not already listed)
-2. To the *common* target, add the path ../nist/OpenIGTLink-build/Deps/openh264/codec/common/inc to the *Header Search Paths* under *Build Settings→Search Paths*
-3. To the *welsdec* target, add the path ../nist/OpenIGTLink-build/Deps/openh264/codec/decoder/core/inc to the *Header Search Paths* under *Build Settings→Search Paths*
+1. To the *OpenIGTLink* target, add the path ./OpenIGTLink-build/Deps/openh264/codec/api/wels to the *Header Search Paths* under *Build Settings→Search Paths* (if not already listed)
+2. To the *common* target, add the path ./OpenIGTLink-build/Deps/openh264/codec/common/inc to the *Header Search Paths* under *Build Settings→Search Paths*
+3. To the *welsdec* target, add the path ./OpenIGTLink-build/Deps/openh264/codec/decoder/core/inc to the *Header Search Paths* under *Build Settings→Search Paths*
 
 Finally, validate all project settings in the *Issues Navigator* (default left pane) and select *Product→Build* from the Xcode interface. If all goes well (fingers crossed), the following libraries will be created:
 
-- *../nist/OpenIGTLink-build/lib/Debug/**libOpenIGTLink.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/codec/build/IOS/common/build/Debug-iphoneos/**libcommon.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/codec/build/IOS/dec/welsdec/build/Debug-iphoneos/**libwelsdec.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/codec/build/IOS/enc/welsenc/build/Debug-iphoneos/**libwelsenc.a***
-- *../nist/OpenIGTLink-build/Deps/openh264/codec/build/IOS/processing/build/Debug-iphoneos/**libprocessing.a***
+- *./OpenIGTLink-build/lib/Debug/**libOpenIGTLink.a***
+- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/common/build/Debug-iphoneos/**libcommon.a***
+- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/dec/welsdec/build/Debug-iphoneos/**libwelsdec.a***
+- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/enc/welsenc/build/Debug-iphoneos/**libwelsenc.a***
+- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/processing/build/Debug-iphoneos/**libprocessing.a***
 
 #### Libyuv
 
@@ -136,7 +124,7 @@ This will create the following libraries:
 
 ##### Building MARIN
 
-Within a base directory ../nist, clone the *MARIN* repository by **executing the following commands:
+Within a base directory ., clone the *MARIN* repository by **executing the following commands:
 
 ```bash
 git clone https://github.com/AppliedPerceptionLab/MARIN.git
@@ -170,10 +158,7 @@ INCLUDEPATH += \
     ../OpenIGTLink-build/Deps/openh264/codec/api/wels \
 ```
 
-Make sure to replace ../OpenIGTLink-build/Deps/openh264/codec/api/**svc** → **wels**.
-
-
-Next, convert the .*./nist/MARIN/**MARIN.pro*** file to an Xcode project file using the following command:
+Next, convert the .*/MARIN/**MARIN.pro*** file to an Xcode project file using the following command:
 
 ```bash
 cd MARIN
@@ -181,11 +166,12 @@ cd MARIN
 #replace path below to the location where Qt is installed on your system
 #Note: the command below is specific to the iOS operating system
 <PATH_TO_QT_INSTALL>/5.15.2/ios/bin/qmake -spec macx-ios-clang MARIN.pro
+(patch qmake first, see [https://bugreports.qt.io/browse/QTBUG-117225](https://bugreports.qt.io/browse/QTBUG-117225))
 ```
 
-Open the *../nist/MARIN/MARIN.xcodeproj* Xcode project file and select the *MARIN* project in the project navigator (left pane). To the ***MARIN* project**, under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange all *Architectures* to *Standard Architectures*. Make sure that the same parameters are set for the ***MARIN* target**. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read *MARIN* > Your iPad). 
+Open the *./MARIN/MARIN.xcodeproj* Xcode project file and select the *MARIN* project in the project navigator (left pane). To the ***MARIN* project**, under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange all *Architectures* to *Standard Architectures*. Make sure that the same parameters are set for the ***MARIN* target**. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read *MARIN* > Your iPad). 
 
-Next, open the *../nist/MARIN/MARIN.xcodeproj* Xcode project file and select the **MARIN project** in the project navigator (left pane). Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and change all architectures to to *Standard Architectures*. Apply these same settings to the **MARIN target**. Then, plug your iPad device and ensure that you are building the *MARIN* project on your iPad (c.f. top window of the main pane in the next figure which should read *MARIN* > Your iPad).
+Next, open the *./MARIN/MARIN.xcodeproj* Xcode project file and select the **MARIN project** in the project navigator (left pane). Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and change all architectures to to *Standard Architectures*. Apply these same settings to the **MARIN target**. Then, plug your iPad device and ensure that you are building the *MARIN* project on your iPad (c.f. top window of the main pane in the next figure which should read *MARIN* > Your iPad).
 
 ![fig6](https://github.com/Tribs2800/MARIN/assets/58409651/1e992f86-1e75-442f-8c72-c303a9ee2425)
 
