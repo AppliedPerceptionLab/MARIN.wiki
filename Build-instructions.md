@@ -54,7 +54,7 @@ At this points, the following libraries should have been created:
 - *./OpenIGTLink-build/Deps/openh264/**libopenh264.a***
 - *./OpenIGTLink-build/Deps/openh264/**libprocessing.a***
 
-Now, back in CMake, configure once again and generate the *OpenIGTLink* project. Verify that the Xcode project file *./OpenIGTLink-build/OpenIGTLink.xcodeproj* was created and open it in Xcode. Select the *OpenIGTLink* project in the project navigator (left pane). From the drop down menu in the main pane, change the default *ALL_BUILD* target to the ***OpenIGTLink* project**. Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange *Architectures* to *Standard Architectures (arm64, armv7)*. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read OpenIGTLink > Your iPad). Then, add the following Xcode projects:
+Now, back in CMake, configure once again and generate the *OpenIGTLink* project. Verify that the Xcode project file *./OpenIGTLink-build/OpenIGTLink.xcodeproj* was created and open it in Xcode. Select the *OpenIGTLink* project in the project navigator (left pane). From the drop down menu in the main pane, change the default *ALL_BUILD* target to the ***OpenIGTLink-lib* project**. Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange *Architectures* to *Standard Architectures (arm64, armv7)*. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read OpenIGTLink > Your iPad). Then, add the following Xcode projects:
 
 - ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/common/common.xcodeproj
 - ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/dec/welsdec/welsdec.xcodeproj
@@ -70,7 +70,7 @@ Next, add the subprojects as target dependencies in the *Build Phases* of the **
 
 ![fig3](https://github.com/Tribs2800/MARIN/assets/58409651/5deb38f5-bc42-41ef-abb0-7c954abb03f8)
 
-Then, for the *OpenIGTLink*, *common*, *welsdec*, *welsenc*, *openh264*, **and *processing* projects and targets, change *Targeted Device Families* to iPad (with code number 2) and the *iOS Deployment Target* to the iOS version of your iPad (e.g. iOS 15.5) under *Build Settings → Deployment*:
+Then, for the *OpenIGTLink*, *common*, *welsdec*, *welsenc*, *openh264*, and *processing* projects and targets, change *Targeted Device Families* to iPad (with code number 2) and the *iOS Deployment Target* to the iOS version of your iPad (e.g. iOS 15.5) under *Build Settings → Deployment*:
 
 ![fig4](https://github.com/Tribs2800/MARIN/assets/58409651/9d96a04b-06cb-47ac-842f-7cd375d51809)
 
