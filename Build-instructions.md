@@ -2,10 +2,13 @@
 * [Qt](https://www.qt.io/) (need at least 5.14.2 and is currently tested with 5.15.2)
     [Download Qt: Get Qt Online Installer](https://www.qt.io/download-qt-installer)
 * [libyuv](https://chromium.googlesource.com/libyuv/libyuv/) (bundled with MARIN, in /lib)
-* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink)
-* [OpenH264](https://github.com/cisco/openh264)  (Can be built through the SuperBuild of OpenIGTLink.)
+* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) (bundled with MARIN, in /lib)
+* [OpenH264](https://github.com/cisco/openh264)  (bundled with MARIN, in /lib)
 
-It is up to the user to build these libraries and place them in the lib directories, where MARIN can find them. The expected structure is:  
+An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder. If for some reason, a different build is required, here is the expected lib directory structure:
+./lib/libyuv_neon/libyuv_neon.a
+./lib/libyuv_internal/libyuv_internal.a
+./lib/openh264/libopenh264.a
 ./lib/common/libcommon.a  
 ./lib/openIGTLink/libOpenIGTLink.a  
 ./lib/processing/libprocessing.a  
@@ -20,6 +23,8 @@ Configuration files are placed in the configs folder. It is up to the user to se
 Below is a step-by-step guide for compiling MARIN on an iPad. Is currently tested on the iPad Pro (12.9-inch) (5th generation) running iPadOS 17.1, using Xcode 15 (see notes below about [qmake issue](https://bugreports.qt.io/browse/QTBUG-117225)).
 
 #### OpenIGTLink + OpenH264
+
+An arm64 build of OpenIGTLink and OpenH264 is provided with MARIN in the *lib* folder. If a custom build is required, here is a typical build procedure:
 
 On a Mac with Xcode installed, clone the *OpenIGTLink* project by executing the following commands within a base directory:
 
