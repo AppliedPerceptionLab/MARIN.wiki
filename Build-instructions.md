@@ -20,7 +20,7 @@ Configuration files are placed in the configs folder. It is up to the user to se
 
 ### iOS-specific build instructions:  
 
-Below is a step-by-step guide for compiling MARIN on an iPad. Is currently tested on the iPad Pro (12.9-inch) (5th generation) running iPadOS 17.1, using Xcode 15 (see notes below about [qmake issue](https://bugreports.qt.io/browse/QTBUG-117225)).
+Below is a step-by-step guide for compiling MARIN on an iPad. Is currently tested on the iPad Pro (12.9-inch) (5th generation) running iPadOS 26.5, using Xcode 26.6.
 
 #### OpenIGTLink + OpenH264
 
@@ -171,7 +171,6 @@ cd MARIN
 #replace path below to the location where Qt is installed on your system
 #Note: the command below is specific to the iOS operating system
 <PATH_TO_QT_INSTALL>/5.15.2/ios/bin/qmake -spec macx-ios-clang MARIN.pro
-(patch qmake first, see [https://bugreports.qt.io/browse/QTBUG-117225](https://bugreports.qt.io/browse/QTBUG-117225))
 ```
 
 Open the *./MARIN/MARIN.xcodeproj* Xcode project file and select the *MARIN* project in the project navigator (left pane). To the ***MARIN* project**, under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange all *Architectures* to *Standard Architectures*. Make sure that the same parameters are set for the ***MARIN* target**. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read *MARIN* > Your iPad). 
