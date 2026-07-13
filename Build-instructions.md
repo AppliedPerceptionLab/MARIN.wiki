@@ -14,6 +14,7 @@ An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder
 * ./lib/processing/libprocessing.a  
 * ./lib/welsdec/libwelsdec.a  
 * ./lib/welsenc/libwelsenc.a
+
 and a typical build procedure is detailed [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-OpenIGTLink-and-OpenH264-build) for OpenIGTLink and OpenH264 and [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-libyuv-build) for Libyuv.
 
 ## Configuration
