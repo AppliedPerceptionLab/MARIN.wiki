@@ -6,14 +6,14 @@
 * [OpenH264](https://github.com/cisco/openh264)  (bundled with MARIN, in /lib)
 
 An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder. If for some reason, a different build is required, here is the expected lib directory structure:
-./lib/libyuv_neon/libyuv_neon.a
-./lib/libyuv_internal/libyuv_internal.a
-./lib/openh264/libopenh264.a
-./lib/common/libcommon.a  
-./lib/openIGTLink/libOpenIGTLink.a  
-./lib/processing/libprocessing.a  
-./lib/welsdec/libwelsdec.a  
-./lib/welsenc/libwelsenc.a  
+* ./lib/libyuv_neon/libyuv_neon.a
+* ./lib/libyuv_internal/libyuv_internal.a
+* ./lib/openh264/libopenh264.a
+* ./lib/common/libcommon.a  
+* ./lib/openIGTLink/libOpenIGTLink.a  
+* ./lib/processing/libprocessing.a  
+* ./lib/welsdec/libwelsdec.a  
+* ./lib/welsenc/libwelsenc.a  
 
 ## Configuration
 Configuration files are placed in the configs folder. It is up to the user to set the desired parameters in those files to fit their specific network and mobile device.
