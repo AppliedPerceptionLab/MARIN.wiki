@@ -1,4 +1,4 @@
-### Dependencies  
+## Dependencies  
 * [Qt](https://www.qt.io/) (need at least 5.14.2 and is currently tested with 5.15.2)
     [Download Qt: Get Qt Online Installer](https://www.qt.io/download-qt-installer)
 * [libyuv](https://chromium.googlesource.com/libyuv/libyuv/) (bundled with MARIN, in /lib)
@@ -15,119 +15,14 @@ An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder
 ./lib/welsdec/libwelsdec.a  
 ./lib/welsenc/libwelsenc.a  
 
-### Configuration
+## Configuration
 Configuration files are placed in the configs folder. It is up to the user to set the desired parameters in those files to fit their specific network and mobile device.
 
-### iOS-specific build instructions:  
+## iOS-specific build instructions:  
 
 Below is a step-by-step guide for compiling MARIN on an iPad. Is currently tested on the iPad Pro (12.9-inch) (5th generation) running iPadOS 26.5, using Xcode 26.6.
 
-#### OpenIGTLink + OpenH264
-
-An arm64 build of OpenIGTLink and OpenH264 is provided with MARIN in the *lib* folder. If a custom build is required, here is a typical build procedure:
-
-On a Mac with Xcode installed, clone the *OpenIGTLink* project by executing the following commands within a base directory:
-
-```bash
-git clone https://github.com/openigtlink/OpenIGTLink.git
-mkdir OpenIGTLink-build
-```
-
-Next, using CMake (3.23.1), configure the *OpenIGTLink* project with Xcode as the generator and with video streaming and H264 enabled: ** 
-
-![fig1](https://github.com/Tribs2800/MARIN/assets/58409651/97f462da-6d24-46b3-a0ce-902db49fbe5b)
-
-Be sure that the *OpenH264_INCLUDE_DIR* is pointing to the *wels* folder rather than the outdated *svc* folder. Then, within the *./OpenIGTLink-build* directory, clone the openh264 repository and build it by executing the following commands:   
-
-```bash
-cd OpenIGTLink-build/Deps
-git clone https://github.com/cisco/openh264.git
-```
-
-Then, build the openh264 project for the OS and architecture of your target device (which in this case is an iPad Pro (12.9-inch) (5th generation)) as follows:
-
-```bash
-cd openh264
-make OS=ios ARCH=arm64
-```
-
-At this points, the following libraries should have been created:
-
-- *./OpenIGTLink-build/Deps/openh264/**libcommon.a***
-- *./OpenIGTLink-build/Deps/openh264/**libdecoder.a***
-- *./OpenIGTLink-build/Deps/openh264/**libencoder.a***
-- *./OpenIGTLink-build/Deps/openh264/**libopenh264.a***
-- *./OpenIGTLink-build/Deps/openh264/**libprocessing.a***
-
-Now, back in CMake, configure once again and generate the *OpenIGTLink* project. Verify that the Xcode project file *./OpenIGTLink-build/OpenIGTLink.xcodeproj* was created and open it in Xcode. Select the *OpenIGTLink* project in the project navigator (left pane). From the drop down menu in the main pane, change the default *ALL_BUILD* target to the ***OpenIGTLink-lib* project**. Under *Build Settings → Architectures,* change the *Base SDK* to *iOS* and *c*hange *Architectures* to *Standard Architectures (arm64, armv7)*. Plug your iPad to your Mac and ensure that the your are building the OpenIGTLink project on your iPad (c.f. top window of the main pane in the next figure which should read OpenIGTLink > Your iPad). Then, add the following Xcode projects:
-
-- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/common/common.xcodeproj
-- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/dec/welsdec/welsdec.xcodeproj
-- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/enc/welsenc/welsenc.xcodeproj
-- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/openh264/openh264.xcodeproj
-- ./OpenIGTLink-build/Deps/openh264/codec/build/iOS/processing/processing.xcodeproj
-
-as subprojects by dragging the files in the left pane under the *OpenIGTLink* project. Your Xcode window should look like this:
-
-![fig2](https://github.com/Tribs2800/MARIN/assets/58409651/d8ed8d45-a99f-4942-a8d5-5c0a79274515)
-
-Next, add the subprojects as target dependencies in the *Build Phases* of the ***OpenIGTLink* target** which you must select from the drop down menu in the main pane:
-
-![fig3](https://github.com/Tribs2800/MARIN/assets/58409651/5deb38f5-bc42-41ef-abb0-7c954abb03f8)
-
-Then, for the *OpenIGTLink*, *common*, *welsdec*, *welsenc*, *openh264*, and *processing* projects and targets, change *Targeted Device Families* to iPad (with code number 2) and the *iOS Deployment Target* to the iOS version of your iPad (e.g. iOS 15.5) under *Build Settings → Deployment*:
-
-![fig4](https://github.com/Tribs2800/MARIN/assets/58409651/9d96a04b-06cb-47ac-842f-7cd375d51809)
-
-Next,
-
-1. To the *OpenIGTLink* target, add the path ./OpenIGTLink-build/Deps/openh264/codec/api/wels to the *Header Search Paths* under *Build Settings→Search Paths* (if not already listed)
-2. To the *common* target, add the path ./OpenIGTLink-build/Deps/openh264/codec/common/inc to the *Header Search Paths* under *Build Settings→Search Paths*
-3. To the *welsdec* target, add the path ./OpenIGTLink-build/Deps/openh264/codec/decoder/core/inc to the *Header Search Paths* under *Build Settings→Search Paths*
-
-Finally, validate all project settings in the *Issues Navigator* (default left pane) and select *Product→Build* from the Xcode interface. If all goes well (fingers crossed), the following libraries will be created:
-
-- *./OpenIGTLink-build/lib/Debug/**libOpenIGTLink.a***
-- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/common/build/Debug-iphoneos/**libcommon.a***
-- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/dec/welsdec/build/Debug-iphoneos/**libwelsdec.a***
-- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/enc/welsenc/build/Debug-iphoneos/**libwelsenc.a***
-- *./OpenIGTLink-build/Deps/openh264/codec/build/IOS/processing/build/Debug-iphoneos/**libprocessing.a***
-
-#### Libyuv
-
-An arm64 build of libyuv is provided with MARIN in the *lib* folder. If a custom build is required, here is a typical build procedure:
-
-```bash
-# uncomment if depot tools is not installed on your system
-#git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
-##replace path below to the location where depot tools is installed on your system
-#export PATH=<PATH_TO_DEPOT_TOOLS>:$PATH
-
-gclient config --name src https://chromium.googlesource.com/libyuv/libyuv
-gclient sync
-vim .gclient # or text editor of choice
-```
-
-Add “; target_os=[’ios’];” to the end of .gclient as follows:
-
-![fig5](https://github.com/Tribs2800/MARIN/assets/58409651/f48e771a-067d-4cc3-83f7-c5977e687c11)
-
-Then, install Python on your system, run ../*Applications/Python X.X/Install Certificates.command* and execute the following:
-
-```bash
-gclient sync
-cd src
-gn gen out/Debug "--args=is_debug=true target_os=\"ios\" ios_enable_code_signing=false target_cpu=\"arm64\""
-ninja -C out/Debug libyuv
-```
-
-This will create the following libraries:
-
-- *<PATH_TO_LIBYUV_SRC>/out/Debug/obj/**libyuv_internal.a***
-- *<PATH_TO_LIBYUV_SRC>/out/Debug/obj/**libyuv_neon.a***
-
-
-#### Building MARIN
+### Building MARIN
 
 Within a base directory ., clone the *MARIN* repository by **executing the following commands:
 
@@ -195,3 +90,7 @@ In the Xcode interface, click on the hammer icon in the center pane (c.f. figure
 
 
 Finally, validate the project settings of MARIN in the *Issues Navigator* (default left pane), wait for Xcode to process all files (c.f. message left of hammer on the figure above) and select *Product→Build* from the Xcode interface. If Xcode complains about not being able to find certain files in MARIN/ which exists in that directory, proceed by selecting *Product→Clean Build Folder* in the Xcode interface and re-run *Product→Build*.
+
+#### Custom dependency builds:
+
+An Arm64 build of all dependencies is provided with MARIN in the *lib* folder, but if a custom build is required, a typical build procedure is described [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-OpenIGTLink-and-OpenH264-build) for OpenIGTLink and OpenH264 and [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-libyuv-build) for Libyuv.
