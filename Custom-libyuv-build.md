@@ -1,5 +1,3 @@
-#### Custom Libyuv build
-
 An arm64 build of libyuv is provided with MARIN in the *lib* folder. If a custom build is required, here is a typical build procedure:
 
 ```bash
