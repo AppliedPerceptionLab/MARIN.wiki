@@ -33,18 +33,7 @@ mkdir lib
 cd ..
 ```
 
-Then, copy the libraries created in previous sections to *MARIN/lib* folder using the following commands:
-
-```bash
-# provided that all libraries have been created
-mkdir *MARIN/lib/openIGTLink* && cp *OpenIGTLink-build/lib/Debug/libOpenIGTLink.a ****MARIN/lib/openIGTLink*
-mkdir *MARIN/lib/common* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/common/build/Debug-iphoneos/libcommon.a ****MARIN/lib/common*
-#mkdir *MARIN/lib/welsdec* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/dec/welsdec/build/Debug-iphoneos/libwelsdec.a ****MARIN/lib/welsdec*
-mkdir *MARIN/lib/welsdec* && cp *OpenIGTLink-build/Deps/openh264/libdecoder.a ****MARIN/lib/welsdec/libwelsdec.a*
-mkdir *MARIN/lib/welsenc* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/enc/welsenc/build/Debug-iphoneos/libwelsenc.a ****MARIN/lib/welsenc*
-mkdir *MARIN/lib/processing* && cp *OpenIGTLink-build/Deps/openh264/codec/build/IOS/processing/build/Debug-iphoneos/libprocessing.a ****MARIN/lib/processing*
-
-Then, in .*/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink* and *OpenIGTLink-build*:*
+In .*/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink* and *OpenIGTLink-build*:*
 
 ```
 INCLUDEPATH += \
