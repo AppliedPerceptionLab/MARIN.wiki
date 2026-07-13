@@ -5,7 +5,7 @@
 * [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) (bundled with MARIN, in /lib)
 * [OpenH264](https://github.com/cisco/openh264)  (bundled with MARIN, in /lib)
 
-An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder. If for some reason, a different build is required, here is the expected lib directory structure:
+An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder. If for some reason, a custom build is required, here is the expected lib directory structure:
 * ./lib/libyuv_neon/libyuv_neon.a
 * ./lib/libyuv_internal/libyuv_internal.a
 * ./lib/openh264/libopenh264.a
@@ -13,7 +13,8 @@ An arm64 build of libyuv, openh264 and OpenIGTLink is provided in the lib folder
 * ./lib/openIGTLink/libOpenIGTLink.a  
 * ./lib/processing/libprocessing.a  
 * ./lib/welsdec/libwelsdec.a  
-* ./lib/welsenc/libwelsenc.a  
+* ./lib/welsenc/libwelsenc.a
+and a typical build procedure is detailed [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-OpenIGTLink-and-OpenH264-build) for OpenIGTLink and OpenH264 and [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-libyuv-build) for Libyuv.
 
 ## Configuration
 Configuration files are placed in the configs folder. It is up to the user to set the desired parameters in those files to fit their specific network and mobile device.
@@ -79,7 +80,3 @@ In the Xcode interface, click on the hammer icon in the center pane (c.f. figure
 
 
 Finally, validate the project settings of MARIN in the *Issues Navigator* (default left pane), wait for Xcode to process all files (c.f. message left of hammer on the figure above) and select *Product→Build* from the Xcode interface. If Xcode complains about not being able to find certain files in MARIN/ which exists in that directory, proceed by selecting *Product→Clean Build Folder* in the Xcode interface and re-run *Product→Build*.
-
-#### Custom dependency builds:
-
-An Arm64 build of all dependencies is provided with MARIN in the *lib* folder, but if a custom build is required, a typical build procedure is described [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-OpenIGTLink-and-OpenH264-build) for OpenIGTLink and OpenH264 and [here](https://github.com/AppliedPerceptionLab/MARIN/wiki/Custom-libyuv-build) for Libyuv.
