@@ -35,20 +35,6 @@ mkdir lib
 cd ..
 ```
 
-In .*/MARIN/**MARIN.pro*** (starting on line 42), specify the local paths to *OpenIGTLink* and *OpenIGTLink-build*:*
-
-```
-INCLUDEPATH += \
-    ../OpenIGTLink/Source \
-    ../OpenIGTLink/Source/VideoStreaming \
-    ../OpenIGTLink/Source/igtlutil \
-    ../OpenIGTLink-build \
-    ../OpenIGTLink-build/lib/Debug \
-    ../OpenIGTLink-build/Deps/openh264 \
-    ../OpenIGTLink-build/Deps/openh264/codec \
-    ../OpenIGTLink-build/Deps/openh264/codec/api/wels \
-```
-
 Next, convert the .*/MARIN/**MARIN.pro*** file to an Xcode project file using the following command:
 
 ```bash
