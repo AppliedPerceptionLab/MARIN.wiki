@@ -1,5 +1,5 @@
 ## Dependencies  
-* [Qt](https://www.qt.io/) (need at least 5.14.2 and is currently tested with 5.15.2)
+* [Qt](https://www.qt.io/) (currently tested with 6.11.1, but other 6.x versions should like work as is or with very minor change)
     [Download Qt: Get Qt Online Installer](https://www.qt.io/download-qt-installer)
 * [libyuv](https://chromium.googlesource.com/libyuv/libyuv/) (bundled with MARIN, in /lib)
 * [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) (bundled with MARIN, in /lib)
